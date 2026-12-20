@@ -27,7 +27,7 @@ fn parse(s: const u8[:]) -> URL, bool {
 fn render(u: URL&) -> u8[>..] { return str(u.scheme, "://", u.authority, u.path, u.suffix); }
 fn resolve(base: const u8[:], ref: const u8[:]) -> u8[>..] {
     let b, ok = parse(base); if !ok || !clean(ref) { return str(""); }
-    if starts_with(ref,"http://") || starts_with(ref,"https://") { let target, good = parse(ref); if good { return render(target); } return str(""); }
+    if starts_with(ref, "http://") || starts_with(ref, "https://") { let target, good = parse(ref); if good { return render(target); } return str(""); }
     if starts_with(ref, "//") { let dest, good = parse(str(b.scheme, ":", ref)); if good { return render(dest); } return str(""); }
     if ref.len == 0 { let s, f, h = split_once(base, '#'); return str(s); }
     if ref[0] == '#' { let s, f, h = split_once(base, '#'); return str(s, ref); }
