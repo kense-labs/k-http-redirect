@@ -1,6 +1,6 @@
 package {
     name = "http_redirect"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0428 K 重定向策略 (网络服务 / HTTP 核心)"

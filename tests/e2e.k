@@ -9,5 +9,6 @@ fn main() {
     assert(http_redirect::follow_redirect(s, 307, "#tag", 4, true, false) == 2 && s.hops == 3);
     assert(http_redirect::follow_redirect(s, 307, "https://registry.test/back", 4, true, false) == 0 && !s.credentials);
     assert(http_redirect::follow_redirect(s, 307, "/more", 4, true, false) == 2 && s.hops == 4);
+    assert(http_redirect::follow_redirect(s, 307, "https://:80/x", 5, true, false) != 0);
     print("E2E OK");
 }
