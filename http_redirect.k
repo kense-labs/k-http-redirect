@@ -2,7 +2,7 @@ namespace http_redirect;
 import std;
 import .internal.redirect_url;
 struct Plan { url: u8[..4096] = "", verb: u8[..16] = "", send_body: bool = false, credentials: bool = false, hops: i64 = 0 }
-fn redirect_diagnostic(rc: i64) -> const u8[:] {
+inline fn redirect_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid redirect"; } if rc == 2 { return "loop or hop limit"; } if rc == 3 { return "scheme downgrade"; } if rc == 4 { return "body cannot be replayed"; } return "canceled";
 }
 fn origin(u: const redirect_url::URL&) -> u8[>..] {
@@ -12,7 +12,7 @@ fn origin(u: const redirect_url::URL&) -> u8[>..] {
     return str(u.scheme, "://", name);
 }
 // Credentials is permission to retain origin-bound headers, never to add them.
-fn follow_redirect(state: Plan&, code: i64, location: const u8[:], limit: i64, replayable: bool, canceled: bool) -> i64 {
+inline fn follow_redirect(state: Plan&, code: i64, location: const u8[:], limit: i64, replayable: bool, canceled: bool) -> i64 {
     if canceled { return 5; }
     if code != 301 && code != 302 && code != 303 && code != 307 && code != 308 { return 1; }
     if state.hops < 0 || state.hops >= limit || limit > 100 { return 2; }

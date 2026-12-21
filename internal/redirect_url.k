@@ -3,10 +3,10 @@ namespace redirect_url;
 import std;
 
 struct URL { scheme: u8[..8], authority: u8[..255], path: u8[..2048], suffix: u8[..1024] }
-fn clean(s: const u8[:]) -> bool {
+inline fn clean(s: const u8[:]) -> bool {
     for c in s { if c <= 32 || c == 127 || c == 92 { return false; } } return true;
 }
-fn endpath(s: const u8[:]) -> i64 { for i in s.len { if s[i] == '?' || s[i] == '#' { return i; } } return s.len; }
+inline fn endpath(s: const u8[:]) -> i64 { for i in s.len { if s[i] == '?' || s[i] == '#' { return i; } } return s.len; }
 fn parse(s: const u8[:]) -> URL, bool {
     let empty = URL { "", "", "", "" }; let scheme, t, ok = split_once(s, "://");
     if !ok || !clean(s) || (scheme != "http" && scheme != "https") { return empty, false; }
@@ -24,7 +24,7 @@ fn parse(s: const u8[:]) -> URL, bool {
     let path = t[auth.len..n]; if path.len > 2048 { return empty, false; }
     return URL { scheme, auth, path, t[n..] }, true;
 }
-fn render(u: URL&) -> u8[>..] { return str(u.scheme, "://", u.authority, u.path, u.suffix); }
+inline fn render(u: URL&) -> u8[>..] { return str(u.scheme, "://", u.authority, u.path, u.suffix); }
 fn resolve(base: const u8[:], ref: const u8[:]) -> u8[>..] {
     let b, ok = parse(base); if !ok || !clean(ref) { return str(""); }
     if starts_with(ref, "http://") || starts_with(ref, "https://") { let target, good = parse(ref); if good { return render(target); } return str(""); }
